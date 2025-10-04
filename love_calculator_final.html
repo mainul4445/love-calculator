@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Calculator ❤️ প্রেমের হিসাব</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS Styling - Unique Dual-Language Couple Theme */
+        :root {
+            /* Romantic Color Palette */
+            --primary-pink: #ff69b4; /* Hot Pink */
+            --secondary-red: #e55d87; /* Deep Rose */
+            --light-bg: #fff0f5; /* Lavender Blush */
+            --text-color: #444; 
+            --shadow-color: rgba(255, 105, 180, 0.5);
+            --footer-color: #a0528e; /* Subtle Violet for Footer */
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+            display: flex;
+            /* Flex-direction column to center both calculator and footer vertically */
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            /* Romantic Gradient Background */
+            background: linear-gradient(135deg, #fce0e0 0%, var(--light-bg) 100%);
+            color: var(--text-color);
+        }
+
+        .calculator {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 25px; 
+            box-shadow: 0 15px 35px var(--shadow-color);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 6px solid var(--primary-pink); 
+            transition: transform 0.3s ease-in-out;
+            box-sizing: border-box;
+            margin-bottom: 20px; /* Space above the footer */
+        }
+
+        .calculator:hover {
+            transform: translateY(-5px); 
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary-red);
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+        
+        h1 span {
+            display: block;
+            font-size: 0.5em;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            font-weight: 400;
+            color: var(--text-color);
+        }
+
+        h1 i {
+            color: var(--primary-pink);
+            margin: 0 5px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1em;
+            line-height: 1.5;
+        }
+        
+        label .bengali {
+            font-size: 0.9em;
+            font-weight: 400;
+            color: #777;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 2px solid var(--primary-pink);
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: var(--light-bg);
+            transition: border-color 0.3s;
+        }
+
+        button {
+            background-color: var(--secondary-red);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(255, 56, 100, 0.4);
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: var(--primary-pink);
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 1.6em;
+            font-weight: 600;
+            color: var(--secondary-red);
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            min-height: 40px;
+            border: 2px dashed var(--primary-pink);
+        }
+        
+        #result .percentage {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--secondary-red);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        #result .message {
+            display: block;
+            font-size: 0.8em;
+            font-weight: 400;
+            margin-top: 10px;
+            color: var(--text-color);
+        }
+        
+        #result .message.bengali {
+             font-family: 'Noto Sans Bengali', sans-serif;
+             font-weight: 600;
+             color: var(--secondary-red);
+             margin-top: 5px;
+        }
+
+        /* --- New Footer Style --- */
+        .footer-credit {
+            color: var(--footer-color);
+            font-size: 0.9em;
+            font-weight: 600;
+            padding: 10px 0;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-credit i {
+            color: var(--secondary-red);
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Love Matcher <i class="fas fa-heart"></i> <span>প্রেমের হিসাব</span></h1>
+        
+        <div class="input-group">
+            <label for="name1"><i class="fas fa-user"></i> Your Name: <span class="bengali">(আপনার নাম):</span></label>
+            <input type="text" id="name1" placeholder="Enter your name / আপনার নাম লিখুন">
+        </div>
+
+        <div class="input-group">
+            <label for="name2"><i class="fas fa-users"></i> Partner's Name: <span class="bengali">(সঙ্গীর নাম):</span></label>
+            <input type="text" id="name2" placeholder="Enter partner's name / সঙ্গীর নাম লিখুন">
+        </div>
+
+        <button onclick="calculateLove()">CALCULATE LOVE <i class="fas fa-hand-holding-heart"></i> প্রেমের হিসাব করুন</button>
+
+        <div id="result"></div>
+    </div>
+    
+    <div class="footer-credit">
+        <i class="fas fa-code"></i> Made with Love by **Mainul Islam**
+    </div>
+
+    <script>
+        function calculateLove() {
+            const name1 = document.getElementById('name1').value.trim();
+            const name2 = document.getElementById('name2').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            if (name1 === "" || name2 === "") {
+                resultDiv.innerHTML = "<span class='message'>Please enter both names!</span> <span class='message bengali'>দয়া করে দুটি নামই দিন!</span>";
+                return;
+            }
+
+            // Simple, deterministic scoring for fun
+            let seed = 0;
+            for (let i = 0; i < name1.length; i++) {
+                seed += name1.toLowerCase().charCodeAt(i);
+            }
+            for (let i = 0; i < name2.length; i++) {
+                seed += name2.toLowerCase().charCodeAt(i);
+            }
+            
+            seed += name1.length + name2.length + 100;
+            
+            const lovePercentage = (seed % 91) + 10; // Score between 10 and 100
+
+            // --- Tiered Comments Logic ---
+            let messageEnglish = "";
+            let messageBengali = "";
+
+            if (lovePercentage <= 40) {
+                // 1-40 (Needs Work / Not a Strong Match)
+                messageEnglish = "A sweet beginning, but perhaps more friendship than romance. Keep working on understanding each other!";
+                messageBengali = "একটি মিষ্টি শুরু, তবে এটি হয়তো বন্ধুত্বের দিকে বেশি। একে অপরকে বোঝার চেষ্টা চালিয়ে যান! 😊";
+            } else if (lovePercentage <= 65) {
+                // 41-65 (Good Potential)
+                messageEnglish = "Good compatibility! There's a spark here, but love needs time to grow. Give it care and attention.";
+                messageBengali = "ভালো বোঝাপড়া! এখানে একটি স্ফুলিঙ্গ আছে, ভালোবাসার আরও যত্ন ও মনোযোগ প্রয়োজন। ✨";
+            } else if (lovePercentage <= 85) {
+                 // 66-85 (Strong Match)
+                messageEnglish = "High compatibility! You share a deep connection and a wonderful foundation for a lasting relationship. Keep the romance alive! 💖";
+                messageBengali = "অত্যন্ত শক্তিশালী সম্পর্ক! আপনাদের মধ্যে একটি গভীর বন্ধন রয়েছে। ভালোবাসা টিকে থাকার দারুণ সম্ভাবনা! 🥰";
+            } else {
+                 // 86-100 (Soulmates / Perfect Match)
+                messageEnglish = "A perfect match! You are truly soulmates. Your hearts beat in perfect synchronicity! Congratulations! 💍";
+                messageBengali = "একদম নিখুঁত জুটি! আপনারা একে অপরের জন্যেই তৈরি হয়েছেন। আপনাদের হৃদস্পন্দন একই তালে চলে! 💘";
+            }
+
+            // Display the stylish result
+            resultDiv.innerHTML = `
+                <span class="percentage">${lovePercentage}%</span> 
+                <span class="message">${messageEnglish}</span>
+                <span class="message bengali">${messageBengali}</span>
+            `;
+        }
+    </script>
+
+</body>
+</html>
